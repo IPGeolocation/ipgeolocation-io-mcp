@@ -14,6 +14,8 @@ The official [IPGeolocation.io](https://ipgeolocation.io) MCP server provides to
 
 MCP (Model Context Protocol) lets your assistant use these tools. [Connect to our hosted server](#hosted-mcp), or [run the server on your computer](#quick-start).
 
+You can also install the [ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6afc2913b1108191afc897369753ac7a) or the [Claude Desktop connector](https://claude.com/marketplace/connectors/ipgeolocation-io-mcp-server).
+
 **Published version: [2.0.3](https://github.com/IPGeolocation/ipgeolocation-io-mcp/releases/tag/v2.0.3).**
 
 The local install commands follow npm's `latest` tag, including future major releases. Restart your local MCP server to load an update. Source and Docker installations need a rebuild.
