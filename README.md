@@ -59,7 +59,7 @@ See the [hosted guide](HOSTED.md) for connection details and instructions for ru
 1. [Create a free IPGeolocation.io API key](https://app.ipgeolocation.io/signup).
 2. Merge this entry into your client's private configuration, keeping any existing servers. See [Install by Client](#install-by-client) for the configuration location. Cursor also has a [one-click installer](#cursor).
 
-```json
+```json title="Configuration"
 {
   "mcpServers": {
     "ipgeolocation": {
@@ -158,7 +158,7 @@ One-click install:
 
 Or add to `.cursor/mcp.json` for this project, or `~/.cursor/mcp.json` for all projects. See [Cursor's MCP guide](https://cursor.com/docs/mcp).
 
-```json
+```json title="Configuration"
 {
   "mcpServers": {
     "ipgeolocation": {
@@ -481,7 +481,7 @@ Rebuild the image when you update the source or need a newer runtime.
 
 After building the image, configure a local-command MCP client with:
 
-```json
+```json title="Configuration"
 {
   "mcpServers": {
     "ipgeolocation": {
