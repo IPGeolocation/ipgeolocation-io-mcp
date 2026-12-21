@@ -193,7 +193,7 @@ jobs:
         run: node scripts/finalize-mpak-bundle.mjs "artifacts/mpak-package/$BUNDLE_FILENAME" "artifacts/mpak-package"
 
       - name: Install Cosign
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
 
       - name: Sign mpak bundle with Sigstore keyless
         if: inputs.operation == 'publish'
@@ -328,7 +328,7 @@ jobs:
           node-version: "22"
 
       - name: Install Cosign
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
 
       - name: Check downloaded GitHub release assets
         env:
