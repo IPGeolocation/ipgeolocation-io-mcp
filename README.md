@@ -368,19 +368,19 @@ Ask for the information you need in your own words. Available data and credit us
 
 IP location is an estimate. Threat scores and VPN/proxy flags are signals to investigate, not a guarantee that traffic is safe or harmful. Missing or unknown values do not mean `false`.
 
-### Inspect IP Threat Indicators
+### Inspect IP threat indicators
 
 - Show the threat indicators and city for 49.12.212.42 so I can assess it against our network policy.
 - Check these IPs for VPN, proxy, Tor, bot, and spam indicators: 49.12.212.42, 2.56.12.11, 8.8.8.8
 - For 49.12.212.42, tell me the threat score, whether it is a cloud provider, and whether it looks like a relay.
 
-### Find Who Owns an IP
+### Find who owns an IP
 
 - Who uses 1.1.1.1 and which ASN routes it?
 - For AS24940, list upstream ASN numbers only.
 - Is this IP anycast and what route prefix is announced for it: 1.1.1.1
 
-### Get Abuse Contacts
+### Get abuse contacts
 
 - For IP 2.56.12.11, give me the abuse contact email, phone number, and organization.
 - I need the abuse contact for 1.0.0.0 and the network route involved.
@@ -388,19 +388,19 @@ IP location is an estimate. Threat scores and VPN/proxy flags are signals to inv
 
 <a id="timezone-lookups-and-conversions"></a>
 
-### Time Zone Lookups and Conversions
+### Time zone lookups and conversions
 
 - What time is it in Tokyo right now?
 - Convert 2026-03-07 09:30 from New York to Tokyo time.
 - What is the current local time at JFK airport?
 
-### Sunrise, Sunset, and Moon Data
+### Sunrise, sunset, and moon data
 
 - Give sunrise and sunset for London on 2026-06-21.
 - Show sunrise times in Karachi from 2026-03-10 to 2026-03-15.
 - For New York, give me moon phase and day length on 2026-07-17.
 
-### Parse User-Agent Strings
+### Parse user-agent strings
 
 - Parse this user agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10\_11\_2) AppleWebKit/601.3.9 (KHTML, like Gecko) Version/9.0.2 Safari/601.3.9
 - Parse these user agents in bulk and tell me the browser, OS, and device type for each.
@@ -410,15 +410,15 @@ IP location is an estimate. Threat scores and VPN/proxy flags are signals to inv
 
 The examples illustrate the format; lookup data can change.
 
-### Single IP Lookup
+### Single IP lookup
 
 See the [IP lookup example](REFERENCE.md#single-ip-lookup).
 
-### Time Conversion
+### Time conversion
 
 See the [time conversion example](REFERENCE.md#time-conversion).
 
-### Abuse Contact
+### Abuse contact
 
 See the [abuse contact example](REFERENCE.md#abuse-contact).
 
