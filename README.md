@@ -532,7 +532,7 @@ For current plan details, credits, and pricing, see the [IPGeolocation.io pricin
 - [IPGeolocation.io Website](https://ipgeolocation.io)
 - [IPGeolocation.io API Documentation](https://ipgeolocation.io/documentation.html)
 - [IPGeolocation.io Pricing](https://ipgeolocation.io/pricing.html)
-- [Create a Free IPGeolocation.io API Key](https://app.ipgeolocation.io/signup)
+- [Create a Free IPGeolocation.io API key](https://app.ipgeolocation.io/signup)
 - [Tool and Configuration Reference](REFERENCE.md)
 - [Hosted MCP Guide](HOSTED.md)
 - [Changelog](CHANGELOG.md)
