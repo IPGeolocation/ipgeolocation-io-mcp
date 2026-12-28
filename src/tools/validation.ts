@@ -84,7 +84,8 @@ function validateCoordinateValue(
   max: number,
   label: string
 ): string | null {
-  const parsed = parseNumber(value);
+  // Number() accepts radix prefixes, but lookup tools forward the original string.
+  const parsed = /^0[xbo]/i.test(value.trimStart()) ? null : parseNumber(value);
   if (parsed === null || parsed < min || parsed > max) {
     return `${label}: '${fieldName}' must be a number between ${min} and ${max}.`;
   }
