@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 const NUM_RUNS = 1_000;
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1_000;
@@ -87,7 +87,7 @@ test("fuzz: valid coordinate pairs are always accepted", async () => {
     distModuleUrl("tools/validation.js")
   );
 
-  fc.assert(
+  await fc.assert(
     fc.property(latitudeArbitrary, longitudeArbitrary, (latitude, longitude) => {
       assert.equal(
         validateCoordinatePair(String(latitude), String(longitude), "lookup_ip"),
@@ -103,7 +103,7 @@ test("fuzz: out-of-range coordinates are always rejected", async () => {
     distModuleUrl("tools/validation.js")
   );
 
-  fc.assert(
+  await fc.assert(
     fc.property(
       invalidLatitudeArbitrary,
       longitudeArbitrary,
@@ -121,7 +121,7 @@ test("fuzz: out-of-range coordinates are always rejected", async () => {
     { numRuns: NUM_RUNS }
   );
 
-  fc.assert(
+  await fc.assert(
     fc.property(
       latitudeArbitrary,
       invalidLongitudeArbitrary,
@@ -145,7 +145,7 @@ test("fuzz: valid date ranges up to 90 days are always accepted", async () => {
     distModuleUrl("tools/validation.js")
   );
 
-  fc.assert(
+  await fc.assert(
     fc.property(
       validDateArbitrary,
       fc.integer({ min: 0, max: 90 }),
@@ -173,7 +173,7 @@ test("fuzz: configured API keys never survive redaction", async (t) => {
 
   const { redactSensitiveText } = await import(distModuleUrl("redaction.js"));
 
-  fc.assert(
+  await fc.assert(
     fc.property(apiKeyArbitrary, (apiKey) => {
       process.env.IPGEOLOCATION_API_KEY = apiKey;
       const encodedApiKey = encodeURIComponent(apiKey);
