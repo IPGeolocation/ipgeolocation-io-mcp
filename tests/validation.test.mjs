@@ -27,6 +27,27 @@ test("validateCoordinatePair enforces lat/long pairing", async () => {
   );
 });
 
+test("coordinates reject radix prefixes in both standard and named pairs", async () => {
+  const { validateCoordinatePair, validateCoordinatePairNamed } = await import(validationModuleUrl());
+
+  for (const value of ["0x20", "0X20", "0b10", "0B10", "0o10", " 0O10 "]) {
+    assert.match(validateCoordinatePair(value, "74.3", "get_timezone"), /'lat'/);
+    assert.match(validateCoordinatePair("31.5", value, "get_timezone"), /'long'/);
+    assert.match(
+      validateCoordinatePairNamed("31.5", value, "lat_from", "long_from", "convert_timezone"),
+      /'long_from'/
+    );
+  }
+});
+
+test("coordinates retain signed decimals, scientific notation and inclusive bounds", async () => {
+  const { validateCoordinatePair } = await import(validationModuleUrl());
+
+  for (const [lat, long] of [["-90", "+180"], ["90", "-180"], [" 0 ", "-0"], [".5", "-1e-7"], ["+31.5", "74.3"]]) {
+    assert.equal(validateCoordinatePair(lat, long, "get_timezone"), null);
+  }
+});
+
 test("validateCoordinatePairNamed enforces named pair requirements", async () => {
   const { validateCoordinatePairNamed } = await import(validationModuleUrl());
 
